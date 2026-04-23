@@ -1,4 +1,4 @@
-"""ProteinDesign Bench 后端 — Flask + SQLite."""
+"""ProteinDesign Bench 后端 — Flask + SQLite/Postgres."""
 import argparse
 import json
 import os
@@ -23,6 +23,7 @@ STATIC_DIR = os.path.normpath(STATIC_DIR)
 app = Flask(__name__, static_folder=None)
 CORS(app)
 init_db()
+print(f"Database backend: {'Postgres' if IS_POSTGRES else 'SQLite'}", flush=True)
 
 
 def now_iso() -> str:

@@ -5,7 +5,7 @@
 ## 快速启动
 
 ```bash
-cd /data/siqing/2026_workpalce/20260421_proteinmaster/webapp
+cd /data/siqing/2026_workpalce/20260421_proteinmaster/webapp_Protein
 bash start.sh          # 默认 5000 端口
 bash start.sh 8080     # 或指定端口
 ```
@@ -67,6 +67,8 @@ webapp/
 - Render / 生产环境: 如果设置 `DATABASE_URL`,后端会自动改用 Postgres
 - 本地 SQLite 备份: 直接复制数据库文件即可
 
+> 注意: Render Web Service 的本地文件系统不是可靠数据库存储。如果没有设置 `DATABASE_URL`,应用会使用 SQLite,服务重启、重部署或实例迁移后数据可能消失。生产环境请连接 Render Postgres。
+
 ## API 文档
 
 | 方法 | 路径 | 说明 |
@@ -120,13 +122,14 @@ Start Command: cd backend && gunicorn app:app --bind 0.0.0.0:$PORT
 5. 在环境变量里配置:
 
 ```bash
-DATABASE_URL=<Render Postgres connection string>
+DATABASE_URL=<Render Postgres Internal Database URL>
 ```
 
 ### 部署说明
 
 - 应用启动时会自动执行建表
-- Render 上不再使用 SQLite,因此重启或重新部署不会丢数据
+- Render 上只要正确设置 `DATABASE_URL`,就不再使用 SQLite,因此重启或重新部署不会丢数据
+- 在 Render Logs 里看到 `Database backend: Postgres` 才表示已经连上 Postgres
 - 如果以后迁移到别的 Postgres 服务,只需要替换 `DATABASE_URL`
 
 ## 暂未实现 (后续可增)
